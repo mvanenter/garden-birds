@@ -1,10 +1,10 @@
 # Garden Bird Survey Dashboard
  
-An interactive dashboard for a 30-day garden bird survey in Selwyn, Canterbury, New Zealand. Each day I record a 10-minute count with the Merlin Bird ID app (Sound ID), log the weather and background noise, and the dashboard turns the results into charts you can filter.
+This dashboard explores a 30-day bird survey at one suburban garden in New Zealand. It compares species detected by Merlin Sound ID in 10-minute counts across weather and noise conditions.
  
 **Live dashboard:** https://mvanenter.github.io/garden-birds/
  
-![Dashboard screenshot](dashboard-screenshot.png)
+![Dashboard preview with illustrative data](dashboard-screenshot.png)
  
 ## What it shows
  
@@ -12,7 +12,7 @@ An interactive dashboard for a 30-day garden bird survey in Selwyn, Canterbury, 
 - **Survey activity:** species richness for each session, with click-to-focus on a single day
 - **Top species:** share of sessions where each species was detected
 - **Species heatmap:** how often each species was recorded in each time-of-day bin
-- **Conditions:** richness against start hour, wind speed and rain, plus a full table of session conditions
+- **Conditions:** richness by time of day, wind speed and rain, plus a full table of session conditions
 - **Species by session grid:** a presence matrix for every species and date
 - **Species guide:** photo cards with scientific name, family and NZ status. Click a card to filter the whole dashboard to that species
 - **Filters:** time of day, noise, wind, wind direction, rain, rain chance, species and session date
@@ -24,7 +24,7 @@ There is also a [garden bird sound poster](https://mvanenter.github.io/garden-bi
 ## Method
  
 - **Start date:** 20 October 2026, collected daily for 30 days
-- **Location:** back garden, suburban Selwyn, Canterbury
+- **Location:** one suburban garden in New Zealand
 - **Count:** one 10-minute session per day, recorded with Merlin Sound ID
 - **Recorded per session:** date, birds detected, time of day, start and end time, temperature, wind speed and direction, weather, cloud cover, rain, humidity, background noise and notes
 - **Weather:** taken from a local weather app at the time of each count
@@ -38,6 +38,8 @@ There is also a [garden bird sound poster](https://mvanenter.github.io/garden-bi
 Everything is a single `index.html` file with no build step, hosted on GitHub Pages.
  
 ## Data columns
+
+Publish only the fields below in a separate public sheet. Keep precise times, coordinates and field notes in the private source. Anyone can read all columns of a published CSV, even those omitted from the display.
  
 | Column | Description |
 | --- | --- |
@@ -45,13 +47,11 @@ Everything is a single `index.html` file with no build step, hosted on GitHub Pa
 | `Date` | Day/month/year |
 | `Birds_Recorded` | Species detected in the 10-minute count |
 | `Time_of_Day` | Early morning, Mid-morning, Late morning, Midday, Afternoon or Evening |
-| `Start_Time`, `End_Time` | Count start and end time |
 | `Temperature_C`, `Humidity_Pct`, `Cloud_Cover_Pct` | Weather at the time of the count |
 | `Wind_Kmh`, `Wind_Direction` | Wind speed and compass direction |
 | `Rain_mm`, `Rain_Chance_Pct` | Rainfall and forecast chance of rain |
 | `Weather_Condition` | Short description, for example Sunny |
 | `Background_Noise` | Low, Medium or High |
-| `Notes` | Noise sources, incidental sightings, Merlin difficulties |
  
 ## Limitations
  
@@ -79,7 +79,7 @@ HTML, CSS and vanilla JavaScript, Chart.js, Google Sheets, GitHub Pages, and the
 - Bird photographs retain their respective author credits and licences. Credits are shown on each species card and on Wikimedia Commons.
 ## Author
  
-Melanie van Enter, GIS and geospatial specialist, Canterbury, New Zealand.
+Melanie van Enter, GIS and geospatial specialist, New Zealand.
  
 &copy; 2026 Melanie van Enter. All rights reserved.
  

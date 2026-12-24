@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Interactive garden bird survey dashboard using Merlin Sound ID observations from Selwyn, Canterbury, New Zealand.">
+<meta name="description" content="Interactive garden bird survey dashboard using Merlin Sound ID observations from New Zealand.">
 <title>Garden Bird Survey Dashboard</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2H637H0RCC"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2H637H0RCC');</script>
@@ -97,7 +97,7 @@ thead th:first-child{z-index:3}
     <a href="#conditions">🌦️ Conditions</a>
     <a href="#notes">📝 Notes</a>
   </nav>
-  <div class="sidecard"><b>Every observation counts.</b>10-minute Merlin Sound ID counts from the back garden.
+  <div class="sidecard"><b>Every observation counts.</b>10-minute Merlin Sound ID counts from one New Zealand garden.
     <a class="poster-link" href="poster.html" target="_blank" rel="noopener">Garden bird sound poster ↗</a></div>
 </aside>
 
@@ -105,7 +105,7 @@ thead th:first-child{z-index:3}
   <header class="top">
     <div>
       <h1>Welcome back!</h1>
-      <p class="sub">Here's what's happening in your garden bird survey. Back garden, Selwyn, Canterbury, from 20 Oct 2026.</p>
+      <p class="sub">New Zealand · 30-day garden bird survey · October–November 2026</p>
     </div>
     <div class="tg" role="group" aria-label="Colour theme">
       <button id="tl" type="button" aria-pressed="true">Light</button>
@@ -156,7 +156,7 @@ thead th:first-child{z-index:3}
   </section>
 
   <section class="grid">
-    <div class="card"><h2>Richness by start hour</h2><div class="cv"><canvas id="c2"></canvas></div></div>
+    <div class="card"><h2>Mean richness by time of day</h2><div class="cv"><canvas id="c2"></canvas></div></div>
     <div class="card"><h2>Richness by wind speed (km/h)</h2><div class="cv"><canvas id="c3"></canvas></div></div>
     <div class="card"><h2>Rain by session (mm)</h2><div class="cv"><canvas id="c5"></canvas></div><p class="note" id="rnote"></p></div>
   </section>
@@ -168,7 +168,7 @@ thead th:first-child{z-index:3}
   </section>
 
   <section class="grid sec" id="notes">
-    <div class="card"><h2>Session notes</h2><div id="notes-list"></div></div>
+    <div class="card"><h2>Survey method</h2><p>One 10-minute count per day at a single suburban garden. Observations are grouped by time of day.</p></div>
     <div class="card"><h2>Incidental records</h2>
       <table><thead><tr><th>Species</th><th>Date</th><th>Status</th></tr></thead>
       <tbody><tr><td>Cirl Bunting</td><td>24/10</td><td>Unconfirmed (noted after timeout)</td></tr></tbody></table>
@@ -187,7 +187,7 @@ thead th:first-child{z-index:3}
     <p class="note">Click a card to filter the whole dashboard to that species. Each links to its Wikipedia page.</p>
   </section>
 
-  <p class="note">Start hour is the time each count began (24-hour clock). Merlin Sound ID detections are treated as identification records, not independently verified presence.</p>
+  <p class="note">Merlin Sound ID detections are treated as identification records, not independently verified presence.</p>
   <footer class="copyright">© 2026 Melanie van Enter · All Rights Reserved · Garden Bird Survey Dashboard<br>
   Bird identification records are based on Merlin Sound ID detections. Bird photographs retain their respective author credits and licences.</footer>
 </main>
@@ -242,21 +242,21 @@ const dm=dateRaw.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
 const year=dm&&dm[3]?(dm[3].length===2?'20'+dm[3]:dm[3]):'2026';
 const dateISO=dm?`${year}-${dm[2].padStart(2,'0')}-${dm[1].padStart(2,'0')}`:'';
 const displayDate=dm?`${dm[1].padStart(2,'0')}/${dm[2].padStart(2,'0')}`:dateRaw;
-const tm=get(row,'Start_Time').match(/(\d{1,2}):(\d{2})\s*([ap]m)?/i);let startHour=12;
-if(tm){let hh=+tm[1];const ap=(tm[3]||'').toLowerCase();if(ap)hh=hh%12+(ap==='pm'?12:0);startHour=hh+(+tm[2])/60}
+
+
 let species=birds.replace(/<br\s*\/?\s*>/gi,'\n').split(/[;,\n]+/).map(norm).filter(Boolean);
 if(species.length===1&&/^(none|no birds)$/i.test(species[0]))species=[];
 species=[...new Set(species)];
 const noiseRaw=get(row,'Background_Noise')||'Low';
 const noise=/high/i.test(noiseRaw)?'High':/medium/i.test(noiseRaw)?'Medium':'Low';
 let wd=get(row,'Wind_Direction').toUpperCase().replace(/\s+/g,'');if(['-','—','N/A','NA','NONE'].includes(wd))wd='';
-const s={id:get(row,'Session_ID')||`S${String(idx+1).padStart(3,'0')}`,dateISO,displayDate,startHour,endTime:get(row,'End_Time'),
-windKmh:parseFloat(get(row,'Wind_Kmh'))||0,noise,noiseRaw,
+const s={id:get(row,'Session_ID')||`S${String(idx+1).padStart(3,'0')}`,dateISO,displayDate,
+windKmh:parseFloat(get(row,'Wind_Kmh'))||0,noise,
 timeOfDay:(get(row,'Time_of_Day')||'Unknown').toLowerCase().replace(/^./,c=>c.toUpperCase()),windDir:wd,
 weather:get(row,'Weather_Condition'),cloudPct:parseFloat(get(row,'Cloud_Cover_Pct')),rainMm:parseFloat(get(row,'Rain_mm')),
 rainChance:parseFloat(get(row,'Rain_Chance_Pct').replace('%','')),humidity:parseFloat(get(row,'Humidity_Pct')),
-tempC:parseFloat(get(row,'Temperature_C')),notes:get(row,'Notes'),species};
-s._k=dateISO+String(Math.round(startHour*100)).padStart(4,'0');out.push(s)});
+tempC:parseFloat(get(row,'Temperature_C')),species};
+s._k=dateISO;out.push(s)});
 return out.sort((a,b)=>a._k<b._k?-1:a._k>b._k?1:0)}
 
 async function loadData(){
@@ -279,7 +279,7 @@ const keep={S:fS.value,D:fD.value,T:fT.value,Wd:fWd.value};
 [...new Set(sessions.flatMap(s=>s.species))].sort().forEach(sp=>fS.add(new Option(sp)));
 sessions.forEach(s=>fD.add(new Option(s.displayDate,s.id)));
 const idx=(a,o)=>{const i=o.indexOf(a);return i<0?99:i};
-[...new Set(sessions.map(s=>s.timeOfDay))].sort((a,b)=>idx(a,TOD_ORDER)-idx(b,TOD_ORDER)).forEach(t=>fT.add(new Option(t)));
+[...new Set(sessions.map(s=>s.timeOfDay))].sort((a,b)=>TOD_ORDER.indexOf(a)-TOD_ORDER.indexOf(b)).forEach(t=>fT.add(new Option(t)));
 [...new Set(sessions.map(s=>s.windDir||'Not recorded'))].sort((a,b)=>idx(a,COMPASS)-idx(b,COMPASS)).forEach(d=>fWd.add(new Option(d)));
 if([...fS.options].some(o=>o.value===keep.S))fS.value=keep.S;
 if([...fD.options].some(o=>o.value===keep.D))fD.value=keep.D;
@@ -316,8 +316,8 @@ makeChart('c1',{type:'line',data:{labels:sel.map(s=>s.displayDate),datasets:[{da
 options:{plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'Species'},beginAtZero:true,ticks:{stepSize:1}},x:{grid:{display:false}}},
 onClick:(e,els)=>{if(!els.length)return;fD.value=sel[els[0].index].id;render()}}});
 
-makeChart('c2',{type:'scatter',data:{datasets:[{data:sel.map(s=>({x:s.startHour,y:s.species.length})),backgroundColor:ac}]},
-options:{plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'Hour of day'},min:6,max:20},y:{title:{display:true,text:'Species'},beginAtZero:true,ticks:{stepSize:1}}}}});
+const periods=[...new Set(sel.map(s=>s.timeOfDay))].sort((a,b)=>TOD_ORDER.indexOf(a)-TOD_ORDER.indexOf(b));
+makeChart('c2',{type:'bar',data:{labels:periods,datasets:[{label:'Mean species per count',data:periods.map(t=>{const group=sel.filter(s=>s.timeOfDay===t);return group.reduce((n,s)=>n+s.species.length,0)/group.length}),backgroundColor:ac}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
 makeChart('c3',{type:'scatter',data:{datasets:[{data:sel.map(s=>({x:s.windKmh,y:s.species.length})),backgroundColor:ac}]},
 options:{plugins:{legend:{display:false}},scales:{x:{title:{display:true,text:'Wind (km/h)'},beginAtZero:true},y:{title:{display:true,text:'Species'},beginAtZero:true,ticks:{stepSize:1}}}}});
 makeChart('c5',{type:'bar',data:{labels:sel.map(s=>s.displayDate),datasets:[{data:sel.map(s=>isNaN(s.rainMm)?null:s.rainMm),backgroundColor:ac2,borderRadius:4}]},
@@ -330,11 +330,11 @@ return `<div class="tr"><span>${esc(sp)}</span><div class="bar"><i style="width:
 
 // Conditions
 $('cnd').innerHTML='<thead><tr><th>Date</th><th>Time</th><th>Weather</th><th>Cloud %</th><th>Noise</th><th>Wind km/h</th><th>Dir</th><th>Rain mm</th><th>Rain class</th><th>Rain chance %</th><th>Temp °C</th><th>Humidity %</th><th>Species</th></tr></thead><tbody>'+
-sel.map(s=>`<tr><td>${esc(s.displayDate)}</td><td>${esc(s.timeOfDay)}${s.endTime?'<br><small>'+esc(s.endTime)+'</small>':''}</td><td>${esc(s.weather||'-')}</td><td>${fmt(s.cloudPct,0)}</td><td>${esc(s.noiseRaw||s.noise)}</td><td>${fmt(s.windKmh)}</td><td>${esc(s.windDir||'-')}</td><td>${fmt(s.rainMm)}</td><td>${rainClass(s)}</td><td>${fmt(s.rainChance)}</td><td>${fmt(s.tempC)}</td><td>${fmt(s.humidity,0)}</td><td>${s.species.length}</td></tr>`).join('')+'</tbody>';
+sel.map(s=>`<tr><td>${esc(s.displayDate)}</td><td>${esc(s.timeOfDay)}</td><td>${esc(s.weather||'-')}</td><td>${fmt(s.cloudPct,0)}</td><td>${esc(s.noise)}</td><td>${fmt(s.windKmh)}</td><td>${esc(s.windDir||'-')}</td><td>${fmt(s.rainMm)}</td><td>${rainClass(s)}</td><td>${fmt(s.rainChance)}</td><td>${fmt(s.tempC)}</td><td>${fmt(s.humidity,0)}</td><td>${s.species.length}</td></tr>`).join('')+'</tbody>';
 
-// Notes
-const wn=sel.filter(s=>s.notes&&s.notes.trim());
-$('notes-list').innerHTML=wn.length?'<ul style="margin:0;padding-left:18px;font-size:13px">'+wn.map(s=>`<li><strong>${esc(s.displayDate)}</strong>: ${esc(s.notes)}</li>`).join('')+'</ul>':'<p class="note" style="margin:0">No notes for the current filter.</p>';
+
+
+
 
 renderHeatmap(sel,all);
 
